@@ -2,7 +2,7 @@
 
 ## What?
 
-SugarSkull is a client side URL router. It's the smallest amount of glue needed for building dynamic single page applications. 
+SugarSkull is a client side URL router. It's the smallest amount of glue needed for building dynamic single page applications. Try the [SugarSkull Demo](http://hij1nx.github.com/SugarSkull/#about).
 
 ## Why?
 
@@ -18,7 +18,7 @@ Are single page apps a problem for SEO? Yes and No. SugarSkull is meant for scri
 
 SugarSkull monitors the URL. When the URL changes, and it is a match to one defined in your router table, the functions that are associated with that route are executed. You could almost think of the URL as an event emitter.
 
-More specifically the way this works is that we divide the url into two parts. First the server-side (everything 
+More specifically the way this works is that we divide the url into two parts. First the server-side (everything
 before the '#'), and then the client-side (everything after the '#'). The second part is the HashRoute.
 A hash route looks like this...<br/><br/>
 <img src="https://github.com/hij1nx/SugarSkull/raw/master/img/hashRoute.png" width="598" height="113" alt="HashRoute" -->
@@ -51,7 +51,7 @@ In the above code, the object literal contains a set of key/value pairs. The key
 
     });
 
-Above is a case where the URL's are more complex. Routes can have many events and properties, `on`, `before`, `after`, etc. 
+Above is a case where the URL's are more complex. Routes can have many events and properties, `on`, `before`, `after`, etc.
 
     var router = new SS.router({
 
@@ -108,7 +108,7 @@ Above we have a case where both `/dog/angry` and `cat/squsih` will execute `frea
       }
 
     });
-    
+
 In some cases, you may want to fire a function once. For instance a signin or advertisement is a good use case. In addition to the `on` property there is a `once` property for this purpose.
 
 ### More special events
@@ -122,13 +122,13 @@ In some cases, you may want to fire a function once. For instance a signin or ad
       '/cat': {
         on: meow
       }
-      
+
       beforeall: function() {},
       leaveall: function() {},
       notfound: function() {}
 
     });
-    
+
 It is common to need a particular function to fire every time a route is matched, no mater what route it is. In this case `beforeall` can be defined at the top level of the router definition. Similarly, `leaveall` will be fired when leaving all routs, and `notfound` will be fired when none of the routes can be matched against the user's request.
 
 ### Providing some state.
@@ -183,7 +183,7 @@ It is possible to attach state to any segment of the router, so in our case abov
         meow: function() {
           // mrrrow!
         },
-    
+
         eat: function() {
           // yum!
         }
@@ -216,7 +216,7 @@ API
 
 #### `setRoute(route)` - Set the current route.<br/>
 @param {String} route - Supply a route value, such as `home/stats`.<br/>
-  
+
 #### `setRoute(start, length)` - Remove from the current route.<br/>
 @param {Number} start - The position at which to start removing items.<br/>
 @param {Number} length - The number of items to remove from the route.<br/>
