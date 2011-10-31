@@ -231,8 +231,8 @@ An object literal containing functions. If a host object is specified, your rout
   var router = Router({
 
     '/moola': {
-      '/benny': 'hundred',
-      '/sawbuck': 'five'
+      '/benny': { on: 'hundred' },
+      '/sawbuck': { on: 'five' }
     }
 
   }).use({ resource: container }).init();
