@@ -12,35 +12,58 @@ var assert = require('assert'),
     request = require('request'),
     director = require('../../../lib/director');
 
-function helloWorld() {
-  this.res.writeHead(200, { 'Content-Type': 'application/json' })
-  this.res.end(JSON.stringify(this.data));
+function hello(what) {
+  return function () {
+    this.res.writeHead(200, { 'Content-Type': 'application/json' });
+    this.res.end(JSON.stringify({d: this.data, w: what.toUpperCase()}));
+  };
+}
+
+function notFound() {
+  this.res.writeHead(404, { 'Content-Type': 'application/json' });
+  this.res.end(JSON.stringify({"not": "found"}));
 }
 
 function createServer (router) {
   return http.createServer(function (req, res) {
     router.dispatch(req, res, function (err) {
       if (err) {
-        res.writeHead(404);
+        res.writeHead(500);
         res.end();
       }
     });
   });
 }
 
-function assertGet (uri) {
+function assertMethod (uri, method) {
+  method = method || "GET";
   return {
     topic: function () {
-      request({ uri: 'http://localhost:9091/' + uri }, this.callback);
+      request({ uri: 'http://localhost:9098/' + uri, 
+                method: method, json: true }, this.callback);
     },
-    "should respond with `this.data`": function (err, res, body) {
+    "should respond with `this.data` if not head": function (err, res, body) {
       assert.isNull(err);
       assert.equal(res.statusCode, 200);
-      // Why the body needs to be stringified, I don't know.
-      // Someone should look into this.
-      assert.deepEqual(JSON.parse(body), [1, 2, 3]);
+      if (method !== 'HEAD') {
+        assert.deepEqual(body, {d: [1, 2, 3], w: method});
+      }
     }
-  }
+  };
+}
+
+function assertNotFound (uri) {
+  return {
+    topic: function () {
+      request({ uri: 'http://localhost:9098/' + uri, json: true },
+        this.callback);
+    },
+    "should respond with not found": function (err, res, body) {
+      assert.isNull(err);
+      assert.equal(res.statusCode, 404);
+      assert.deepEqual(body, {not: "found"});
+    }
+  };
 }
 
 vows.describe('director/server/http/attach').addBatch({
@@ -48,12 +71,22 @@ vows.describe('director/server/http/attach').addBatch({
     "instantiated with a Routing table": {
       topic: new director.http.Router({
         '/hello': {
-          get: helloWorld
+          get: hello('get'),
+          head: hello('head'),
+          patch: hello('patch')
+        },
+        '/custom': {
+          on: hello('on')
+        },
+        '/*': {
+          on: notFound
         }
       }),
       "should have the correct routes defined": function (router) {
         assert.isObject(router.routes.hello);
         assert.isFunction(router.routes.hello.get);
+        assert.isObject(router.routes.custom);
+        assert.isFunction(router.routes.custom.on);
       },
       "when passed to an http.Server instance": {
         topic: function (router) {
@@ -62,9 +95,13 @@ vows.describe('director/server/http/attach').addBatch({
           });
 
           var server = createServer(router);
-          server.listen(9091, this.callback);
+          server.listen(9098, this.callback);
         },
-        "a request to hello": assertGet('hello'),
+        "a request to hello": assertMethod('hello'),
+        "a head request to hello": assertMethod('hello', 'HEAD'),
+        "a patch request to hello": assertMethod('hello', 'PATCH'),
+        "a HEAD request to custom": assertMethod('custom', 'HEAD'),
+        "a request to something not found": assertNotFound('notreally')
       }
     }
   }
