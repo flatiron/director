@@ -346,6 +346,10 @@ The `options` are:
 * **on:** A function (or list of functions) to call on every call to `router.dispatch()` when a route is found.
 * **before:** A function (or list of functions) to call before every call to `router.dispatch()` when a route is found.
 
+**Server-side only**
+
+* **parseBody:** Parse the body of an incoming request. Set to `false` if you already use body parser, for example `connect.bodyParser()`. Default is `true`.
+
 **Client-side only**
 
 * **resource:** An object to which string-based routes will be bound. This can be especially useful for late-binding to route functions (such as async client-side requires).
