@@ -64,9 +64,9 @@ var listener = {
       window.Router.listeners = [];
     }
 
-    function onchange() {
+    function onchange(onChangeEvent) {
       for (var i = 0, l = window.Router.listeners.length; i < l; i++) {
-        window.Router.listeners[i]();
+        window.Router.listeners[i](onChangeEvent);
       }
     }
 
@@ -167,20 +167,19 @@ var Router = exports.Router = function (routes) {
 
 Router.prototype.init = function (r) {
   var self = this;
-  this.handler = function() {
-    var hash = dloc.hash.replace(/^#/, '');
+  this.handler = function(onChangeEvent) {
+    var hash = onChangeEvent.newURL.replace(/.*#/, '');
     self.dispatch('on', hash);
   };
-
-  if (dloc.hash === '' && r) {
-    dloc.hash = r;
-  }
-
-  if (dloc.hash.length > 0) {
-    this.handler();
-  }
-
+  
   listener.init(this.handler);
+  
+  if (dloc.hash === '' && r) {
+      dloc.hash = r;
+  }
+  else if (dloc.hash.length > 0) {
+      self.dispatch('on', dloc.hash.replace(/^#/, ''));
+  }
   return this;
 };
 
