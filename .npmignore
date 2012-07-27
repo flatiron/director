@@ -1,0 +1,13 @@
+# From .gitignore
+/.idea/
+node_modules
+npm-debug.log
+.DS_Store
+
+# Not necessary for use as an npm package
+/bin
+/examples
+/img
+/test
+/.npmignore
+/.travis.yml
