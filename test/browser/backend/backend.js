@@ -4,6 +4,9 @@ var http     = require('http'),
 	director = require('../../../lib/director'),
 	index;
 
+var __filename = module.uri,
+	__dirname = path.dirname(__filename);	
+
 fs.readFile(path.join(__dirname, '..', 'html5-routes-harness.html'), function (err, data) {
 	if (err) {
 		throw err;
@@ -20,8 +23,14 @@ var CONTENT_TYPES = {
 // Dummy file server
 function fileServer(folder, file) {
 	var root = path.resolve(__dirname, '..');
+
 	if (folder === 'build' || folder === 'node_modules') {
 		root = path.resolve(root, '..', '..');
+	}
+
+	if(file === undefined) {
+		file = folder;
+		folder = '.';
 	}
 
 	var filepath = path.resolve(root, folder, file);
