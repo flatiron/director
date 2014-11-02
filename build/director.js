@@ -1,7 +1,7 @@
 
 
 //
-// Generated on Wed Jun 25 2014 00:16:13 GMT-0700 (PDT) by Nodejitsu, Inc (Using Codesurgeon).
+// Generated on Thu Jul 24 2014 23:52:52 GMT+0200 (CEST) by Nodejitsu, Inc (Using Codesurgeon).
 // Version 1.2.4
 //
 
@@ -333,7 +333,7 @@ function paramifyString(str, params, mod) {
       }
     }
   }
-  return mod === str ? "([._a-zA-Z0-9-]+)" : mod;
+  return mod === str ? "([._a-zA-Z0-9-().%&]+)" : mod;
 }
 
 function regifyString(str, params) {
