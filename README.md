@@ -913,6 +913,10 @@ Table for this Router instance at the specified `path`.
 
 Initialize the router, start listening for changes to the URL.
 
+### destroy()
+
+Destoy the last initialised router instance listener.
+
 ### getRoute([index])
 
 * `index` {Number}: The hash value is divided by forward slashes, each section
