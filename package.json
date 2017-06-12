@@ -3,6 +3,7 @@
   "description": "A client Side/Server Side Router",
   "author": "Charlie Robbins <charlie.robbins@gmail.com>",
   "version": "1.2.8",
+  "license": "MIT",
   "maintainers": [
     "hij1nx <paolo@nodejitsu.com>",
     "beaugunderson <beau@beaugunderson.com>"
