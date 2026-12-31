@@ -112,6 +112,23 @@ vows.describe('director/core/regifyString').addBatch({
     'Should not match "/folder/abc" (the catchall regexp)': function(result) {
       assert.isFalse(result('/folder/abc'));
     }
+  },
+  'When using "/user/:id"': {
+    topic: function() {
+      return testRoute('/user/:id', callback);
+    },
+    'Should match "/user/123abc"': function(result) {
+      assert.isTrue(result('/user/123abc'));
+    },
+    'Should match "/user/~123abc"': function(result) {
+      assert.isTrue(result('/user/~123abc'));
+    },
+    'Should match "/user/abc~def"': function(result) {
+      assert.isTrue(result('/user/abc~def'));
+    },
+    'Should not match "/user/abc/def"': function(result) {
+      assert.isFalse(result('/user/abc/def'));
+    }
   }
 
 }).export(module);
